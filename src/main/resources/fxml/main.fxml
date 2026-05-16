@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.githubclient.controller.MainController"
+            prefHeight="700.0" prefWidth="1000.0">
+
+    <top>
+        <VBox spacing="10" styleClass="header-section">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="GitHub Personal Access Token:" styleClass="label-bold"/>
+                <TextField fx:id="tokenTextField" promptText="ghp_xxxxxxxxxxxx" prefWidth="300"/>
+                <Button fx:id="loginButton" text="Login" onAction="#handleLogin" styleClass="primary-button"/>
+                <Label fx:id="userStatusLabel" text="Not logged in" styleClass="status-label"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox fx:id="projectPanel" spacing="15" disable="true">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Project:" styleClass="label-bold"/>
+                <ComboBox fx:id="projectComboBox" prefWidth="250"/>
+                <Button text="Add Project" onAction="#handleAddProject" styleClass="secondary-button"/>
+                <Button text="Remove Project" onAction="#handleRemoveProject" styleClass="danger-button"/>
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+            </HBox>
+
+            <SplitPane dividerPositions="0.33, 0.66" prefHeight="500">
+                <VBox spacing="10">
+                    <Label text="Branches" styleClass="section-title"/>
+                    <Label fx:id="currentBranchLabel" text="Current: -" styleClass="current-branch-label"/>
+                    <ListView fx:id="branchListView" VBox.vgrow="ALWAYS"/>
+                    <Button text="Checkout Branch" onAction="#handleCheckoutBranch" styleClass="primary-button" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="10">
+                    <Label text="Changed Files" styleClass="section-title"/>
+                    <ListView fx:id="changedFilesListView" VBox.vgrow="ALWAYS"/>
+                    <Label text="Commit Message:" styleClass="label-bold"/>
+                    <TextArea fx:id="commitMessageTextArea" prefRowCount="3" promptText="Enter commit message..."/>
+                    <HBox spacing="10">
+                        <Button text="Commit" onAction="#handleCommit" styleClass="primary-button" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Push" onAction="#handlePush" styleClass="success-button" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Pull" onAction="#handlePull" styleClass="secondary-button" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="10">
+                    <Label text="Recent Commits" styleClass="section-title"/>
+                    <ListView fx:id="commitHistoryListView" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </SplitPane>
+        </VBox>
+    </center>
+
+</BorderPane>
