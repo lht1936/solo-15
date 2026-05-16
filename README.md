@@ -68,26 +68,76 @@ mvn -Pcli exec:java
 ```
 
 ### macOS启动问题解决
-如果在macOS上遇到启动错误（退出码134），请尝试：
 
-1. **使用软件渲染**
+#### 常见问题与解决方法
+
+**问题1: 启动后看不到窗口（最常见）**
+
+**解决方案:** 使用纯代码版本（已设为默认）：
 ```bash
+./run.sh
+# 选择选项1 (推荐)
+```
+
+或者直接运行：
+```bash
+mvn compile javafx:run
+```
+
+**问题2: 退出码134（JVM崩溃）**
+
+尝试以下方式之一：
+```bash
+# 方式1: 使用软件渲染（推荐）
 mvn javafx:run -Dprism.order=sw
+
+# 方式2: 使用纯代码版本
+mvn javafx:run -Djavafx.mainClass=com.githubclient.GitHubClientCode
+
+# 方式3: 使用exec插件
+mvn exec:java -Dexec.mainClass="com.githubclient.GitHubClientCode" -Dprism.order=sw -Djava.awt.headless=false
 ```
 
-2. **使用exec插件启动**
+**问题3: JavaFX初始化失败**
+
+检查Java版本并使用模块路径：
 ```bash
-mvn exec:java -Dexec.mainClass="com.githubclient.Launcher" -Dprism.order=sw -XstartOnFirstThread
+# 确保使用Java 17+
+java -version
+
+# 使用纯代码版本（最稳定）
+mvn compile javafx:run -Djavafx.mainClass=com.githubclient.GitHubClientCode
 ```
 
-3. **使用命令行版本（无需JavaFX）**
+**问题4: IDE沙箱环境限制**
+
+注意：IDE沙箱环境可能不支持JavaFX图形界面。建议：
+1. 在本地终端中运行命令
+2. 使用命令行版本（无需JavaFX）
+
+#### 可用的GUI版本
+
+1. **纯代码版本 (GitHubClientCode)** - **推荐**
+   - 不使用FXML，直接用Java代码构建UI
+   - 兼容性最好，启动最稳定
+
+2. **FXML版本 (GitHubClientApp)**
+   - 使用FXML布局文件
+   - 如果纯代码版本有问题可以尝试
+
+#### 使用命令行版本（无需JavaFX）
+
+如果GUI一直无法启动，可以使用纯命令行版本：
 ```bash
 mvn -Pcli exec:java
 ```
 
-4. **在真实桌面环境运行**
-   - 注意：IDE沙箱环境可能不支持JavaFX图形界面
-   - 建议在本地终端中直接运行命令
+#### 启用调试日志
+
+如果问题仍然存在，启用调试日志来查看详细错误：
+```bash
+mvn javafx:run -Djavafx.verbose=true -Dprism.verbose=true
+```
 
 ### 打包JAR
 ```bash

@@ -1,6 +1,7 @@
 com/githubclient/service/ProjectManager.class
 com/githubclient/GitHubClientApp.class
 com/githubclient/model/GitUser.class
+com/githubclient/GitHubClientCode.class
 com/githubclient/model/GitProject.class
 com/githubclient/service/GitService.class
 com/githubclient/controller/MainController.class
