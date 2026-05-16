@@ -60,8 +60,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.11.0</version>
                 <configuration>
-                    <source>17</source>
-                    <target>17</target>
+                    <release>17</release>
                 </configuration>
             </plugin>
             <plugin>
@@ -70,8 +69,49 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>com.githubclient.GitHubClientApp</mainClass>
+                    <options>
+                        <option>-Dprism.order=sw</option>
+                        <option>-XstartOnFirstThread</option>
+                    </options>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>com.githubclient.GitHubClientApp</mainClass>
+                    <systemProperties>
+                        <systemProperty>
+                            <key>prism.order</key>
+                            <value>sw</value>
+                        </systemProperty>
+                        <systemProperty>
+                            <key>java.awt.headless</key>
+                            <value>true</value>
+                        </systemProperty>
+                    </systemProperties>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>cli</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.1.0</version>
+                        <configuration>
+                            <mainClass>com.githubclient.cli.CliMain</mainClass>
+                            <executable>true</executable>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

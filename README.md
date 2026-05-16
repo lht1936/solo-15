@@ -49,9 +49,45 @@ mvn clean compile
 ```
 
 ### 运行应用
+
+#### 方式1: 使用启动脚本 (推荐)
 ```bash
-mvn javafx:run
+chmod +x run.sh
+./run.sh
 ```
+然后选择运行模式（GUI或命令行）
+
+#### 方式2: GUI模式
+```bash
+mvn javafx:run -Dprism.order=sw
+```
+
+#### 方式3: 命令行模式 (推荐用于无GUI环境)
+```bash
+mvn -Pcli exec:java
+```
+
+### macOS启动问题解决
+如果在macOS上遇到启动错误（退出码134），请尝试：
+
+1. **使用软件渲染**
+```bash
+mvn javafx:run -Dprism.order=sw
+```
+
+2. **使用exec插件启动**
+```bash
+mvn exec:java -Dexec.mainClass="com.githubclient.Launcher" -Dprism.order=sw -XstartOnFirstThread
+```
+
+3. **使用命令行版本（无需JavaFX）**
+```bash
+mvn -Pcli exec:java
+```
+
+4. **在真实桌面环境运行**
+   - 注意：IDE沙箱环境可能不支持JavaFX图形界面
+   - 建议在本地终端中直接运行命令
 
 ### 打包JAR
 ```bash
@@ -91,25 +127,30 @@ mvn package
 ## 项目结构
 
 ```
-src/
-├── main/
+solo-15/
+├── src/main/
 │   ├── java/com/githubclient/
-│   │   ├── GitHubClientApp.java          # 主应用入口
+│   │   ├── GitHubClientApp.java      # 主应用入口 (JavaFX)
+│   │   ├── Launcher.java            # 启动器
+│   │   ├── cli/
+│   │   │   └── CliMain.java         # CLI入口 (无需JavaFX)
 │   │   ├── controller/
-│   │   │   └── MainController.java       # 主界面控制器
+│   │   │   └── MainController.java  # 主界面控制器
 │   │   ├── model/
-│   │   │   ├── GitProject.java           # Git项目模型
-│   │   │   └── GitUser.java              # Git用户模型
+│   │   │   ├── GitProject.java     # Git项目模型
+│   │   │   └── GitUser.java        # Git用户模型
 │   │   └── service/
-│   │       ├── GitService.java            # Git操作服务
-│   │       ├── GitHubAuthService.java     # GitHub认证服务
-│   │       └── ProjectManager.java        # 项目管理服务
+│   │       ├── GitService.java        # Git操作服务
+│   │       ├── GitHubAuthService.java # GitHub认证服务
+│   │       └── ProjectManager.java  # 项目管理服务
 │   └── resources/
 │       ├── fxml/
-│       │   └── main.fxml                  # 界面布局
+│       │   └── main.fxml              # 界面布局
 │       └── styles/
-│           └── style.css                  # 样式文件
-└── pom.xml                                 # Maven配置
+│           └── style.css                # 样式文件
+├── run.sh                             # 启动脚本
+├── pom.xml                            # Maven配置
+└── README.md
 ```
 
 ## 数据存储
@@ -121,6 +162,7 @@ src/
 1. 首次使用前需要先通过GitHub认证
 2. 确保本地Git仓库已经配置了远程仓库
 3. Personal Access Token需要具有足够的仓库操作权限
+4. CLI版本无需JavaFX，可以在任何环境运行
 
 ## License
 
